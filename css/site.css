@@ -1,0 +1,593 @@
+/* =========================
+   ADMIN — Professional / Extra UI
+   Applied to classes used in admin.html
+   Paste at end of public/css/site.css
+   ========================= */
+
+/* DESIGN TOKENS */
+:root{
+  --bg-admin: #f6f9ff;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --text-primary: #07122a;
+  --primary-1: #0f62ff;
+  --primary-2: #0aa3d4;
+  --accent-soft: rgba(15,98,255,0.08);
+  --danger-1: #ff6b6b;
+  --success-1: #16a34a;
+  --glass: rgba(255,255,255,0.75);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-1: 0 8px 22px rgba(9,30,66,0.06);
+  --shadow-2: 0 20px 60px rgba(9,30,66,0.09);
+  --smooth: 200ms cubic-bezier(.2,.9,.2,1);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+}
+
+/* page background (subtle) */
+body { background: linear-gradient(180deg,var(--bg-admin), #ffffff); color:var(--text-primary); }
+
+/* improved container spacing if needed */
+.container { max-width:1120px; margin:28px auto; padding:0 20px; }
+
+/* ---------- Buttons (core .btn + variants) ---------- */
+/* Core modern button */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:12px;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+  line-height:1;
+  transition: transform var(--smooth), box-shadow var(--smooth), opacity 120ms;
+  box-shadow: 0 10px 28px rgba(7,20,50,0.06);
+  background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
+  color: #ffffff;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+/* primary hover/focus */
+.btn:hover { transform: translateY(-3px); box-shadow: 0 22px 60px rgba(7,20,50,0.10); }
+.btn:active { transform: translateY(-1px) scale(.998); }
+.btn:focus { outline: none; box-shadow: 0 0 0 6px var(--accent-soft); }
+
+/* small variant used in tables */
+.btn.small { padding:7px 10px; font-size:13px; border-radius:10px; font-weight:800; }
+
+/* ghost / outline (light) */
+.btn.ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(9,30,66,0.06);
+  box-shadow: none;
+}
+.btn.ghost:hover { background: rgba(11,45,90,0.03); transform: translateY(-2px); }
+
+/* danger variant */
+.btn.danger, .btn-danger, .danger-btn {
+  background: linear-gradient(90deg, #ff7a7a, #ff4d4d);
+  color: #541010;
+  box-shadow: 0 12px 36px rgba(255,77,77,0.12);
+}
+.btn.danger:hover { transform: translateY(-3px); }
+
+/* secondary variant (soft blue) */
+.btn.secondary, .secondary-btn {
+  background: linear-gradient(90deg,#eff8ff,#e6f7ff);
+  color: #05386b;
+  box-shadow:none;
+  border:1px solid rgba(6,50,99,0.06);
+}
+.btn.secondary:hover { transform: translateY(-2px); }
+
+/* subtle neutral for logout or secondary */
+.btn-logout {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border: 1px solid rgba(9,30,66,0.06);
+  color: var(--text-primary);
+  padding:8px 12px;
+  border-radius:10px;
+  font-weight:700;
+  box-shadow: 0 6px 16px rgba(7,20,50,0.04);
+}
+.btn-logout:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(7,20,50,0.06); }
+
+/* btn-primary explicit (used on create button) */
+.btn-primary, .btn-primary:focus {
+  background: linear-gradient(90deg,var(--primary-1),var(--primary-2));
+  color:#fff;
+  box-shadow: 0 16px 44px rgba(15,98,255,0.12);
+}
+
+/* table action small buttons (legacy classes) */
+.table-btn {
+  padding:7px 10px;
+  border-radius:9px;
+  border:1px solid rgba(9,30,66,0.06);
+  background:#fff;
+  color:var(--text-primary);
+  box-shadow: 0 6px 14px rgba(11,20,40,0.03);
+}
+.table-btn:hover { transform: translateY(-2px); }
+
+/* admin-actions buttons (for <td>.admin-actions button) */
+.admin-actions button {
+  padding:7px 10px;
+  border-radius:10px;
+  font-weight:700;
+  border:0;
+  cursor:pointer;
+  background: transparent;
+  transition: transform var(--smooth), box-shadow var(--smooth), opacity 120ms;
+}
+
+/* styles for specific admin-actions appearances */
+.admin-actions .view { 
+  background: linear-gradient(180deg,#f8fbff,#eef7ff);
+  color:#05386b; border:1px solid rgba(6,50,99,0.06);
+  box-shadow:none;
+  padding:8px 12px; border-radius:10px;
+}
+.admin-actions .edit {
+  background: linear-gradient(180deg,#ecf8ff,#e6f7ff);
+  color:#0b5a74; border:1px solid rgba(3,86,103,0.06);
+  padding:8px 12px; border-radius:10px;
+}
+.admin-actions .del {
+  background: linear-gradient(180deg,#fff0f0,#ffecec);
+  color:#8b1414; border:1px solid rgba(139,20,20,0.06);
+  padding:8px 12px; border-radius:10px;
+}
+
+/* ---------- Table and rows styling (professional card rows) ---------- */
+
+/* Admin table container */
+.admin-table {
+  width:100%;
+  border-collapse:separate;
+  margin-top:16px;
+}
+
+/* header row - subtle uppercase */
+.admin-table thead th {
+  text-transform:uppercase;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:800;
+  padding:12px 14px;
+  letter-spacing:0.06em;
+  background:transparent;
+}
+
+/* body rows: card-like with soft shadow & separation */
+.admin-table tbody { display:block; }
+.admin-table tbody tr {
+  display:flex;
+  align-items:center;
+  gap:0;
+  background: linear-gradient(180deg, var(--panel), #ffffff);
+  border-radius: 12px;
+  padding: 0;
+  margin: 12px 0;
+  box-shadow: var(--shadow-1);
+  border: 1px solid rgba(9,30,66,0.04);
+  overflow:hidden;
+  transition: transform var(--smooth), box-shadow var(--smooth);
+}
+.admin-table tbody tr:hover { transform: translateY(-6px); box-shadow: var(--shadow-2); }
+
+/* table cells - balanced spacing */
+.admin-table tbody td {
+  padding:14px 18px;
+  flex:1 1 0;
+  color:var(--text-primary);
+  font-size:14px;
+  border:0;
+}
+.admin-table tbody td:first-child { padding-left:20px; }
+.admin-table tbody td.id-col { flex:0 0 220px; font-family:var(--mono); color:#3b5160; font-size:13px; }
+
+/* actions column */
+.admin-table tbody td.actions-col { flex: 0 0 320px; display:flex; justify-content:flex-end; gap:10px; padding-right:22px; }
+
+/* mobile: stacked cards */
+@media (max-width:900px){
+  .admin-table thead { display:none; }
+  .admin-table tbody, .admin-table tbody tr, .admin-table tbody td { display:block; width:100%; }
+  .admin-table tbody tr { padding:14px; }
+  .admin-table tbody td { padding:8px 0; border-bottom:1px dashed rgba(9,30,66,0.04); }
+  .admin-table tbody td:before { content: attr(data-label); display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+  .admin-table tbody td.actions-col { display:flex; justify-content:flex-start; gap:8px; padding-bottom:8px; border-bottom:0; }
+}
+
+/* ---------- Form & previews ---------- */
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+.form-grid .full { grid-column: 1 / -1; }
+
+label { display:block; font-weight:700; color: #12233b; margin-bottom:6px; font-size:13px; }
+
+.preview-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.preview { width:120px; height:80px; object-fit:cover; border-radius:8px; border:1px solid rgba(9,30,66,0.04); box-shadow: 0 6px 18px rgba(9,30,66,0.04); }
+
+/* helper text */
+.small-note { color:var(--muted); font-size:13px; margin-top:6px; }
+
+/* controls group */
+.controls { display:flex; gap:10px; align-items:center; }
+
+/* --------- Misc UI helpers ---------- */
+/* soft badges */
+.badge {
+  display:inline-flex; padding:6px 12px; border-radius:999px;
+  background: linear-gradient(180deg,#f3f9ff,#e9f5ff); color:#044e88; font-weight:800; font-size:12px;
+  border:1px solid rgba(4,78,136,0.06);
+}
+
+/* subtle code-like id */
+.id-code { font-family:var(--mono); background:linear-gradient(180deg,#fbfdff,#f6f9ff); padding:6px 8px; border-radius:8px; color:#334155; border:1px solid rgba(9,30,66,0.04); }
+
+/* fade-in class for JS observation (keeps) */
+.fade-in { opacity:0; transform: translateY(10px); transition: opacity .56s ease, transform .56s ease; }
+.fade-in.visible { opacity:1; transform: none; }
+
+/* ripple placeholder (JS will add real ripple elements) */
+.ripple { position: relative; overflow: hidden; }
+.js-ripple { position:absolute; border-radius:50%; pointer-events:none; transform:scale(0.2); opacity:0.95; background:rgba(255,255,255,0.16); }
+
+/* small utilities */
+.text-muted { color:var(--muted); font-size:13px; }
+.center { display:flex; align-items:center; justify-content:center; }
+
+/* Accessibility focus */
+:focus-visible { outline: 3px solid rgba(15,98,255,0.12); outline-offset:2px; border-radius:8px; }
+
+/* final micro-adjustments */
+.admin-table tbody td .btn { box-shadow:none; } /* remove heavy shadow inside row buttons */
+/* =========================
+   ADMIN — HISTORY TABLE (PRO+)
+   Add at end of public/css/site.css
+   ========================= */
+
+/* Target generic history tables that use .admin-table or .history-table */
+.history-table, .admin-table.history-table {
+  width:100%;
+  border-collapse:separate;
+  margin-top:12px;
+  font-size:14px;
+}
+
+/* Make rows look like timeline cards */
+.history-table thead th {
+  text-transform:uppercase;
+  font-size:12px;
+  color: #64748b;
+  font-weight:800;
+  padding:12px 14px;
+  letter-spacing:0.06em;
+  background:transparent;
+}
+
+/* compact header on small screens */
+.history-table thead th .col-title { display:inline-block; }
+
+.history-table tbody { display:block; }
+
+/* Timeline style: alternate left/right markers badge */
+.history-table tbody tr {
+  display:flex;
+  align-items:center;
+  gap:0;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius:12px;
+  margin:10px 0;
+  box-shadow: 0 8px 24px rgba(6,12,28,0.06);
+  border:1px solid rgba(9,30,66,0.04);
+  overflow:hidden;
+  transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s;
+  position:relative;
+}
+
+/* subtle left accent stripe for each row / recent highlight */
+.history-table tbody tr::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, rgba(15,98,255,0.95), rgba(10,163,212,0.8));
+  border-radius: 12px 0 0 12px;
+  transform: translateX(-2px);
+}
+
+/* Make rows lift on hover */
+.history-table tbody tr:hover { transform: translateY(-6px); box-shadow: 0 26px 64px rgba(6,12,28,0.12); }
+
+/* Table cell sizing and typography */
+.history-table tbody td {
+  padding:14px 18px;
+  flex: 1 1 0;
+  color:var(--text-primary);
+  vertical-align: middle;
+}
+
+/* Specific columns */
+.history-table tbody td.time-col { flex: 0 0 170px; color:#475569; font-weight:700; font-size:13px; }
+.history-table tbody td.user-col { flex: 0 0 200px; color:#0b3a66; font-weight:700; }
+.history-table tbody td.action-col { flex: 1 1 240px; color:#253244; }
+.history-table tbody td.id-col { flex: 0 0 220px; text-align:left; }
+
+/* id compact style with copy affordance */
+.history-table .id-box {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 10px; border-radius:8px; background: #f7fbff;
+  border:1px solid rgba(9,30,66,0.04); font-family: var(--mono); font-size:13px; color:#123;
+}
+.history-table .id-box .id-text { max-width:150px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:inline-block; vertical-align:middle; }
+
+/* copy button style */
+.history-table .id-box .copy-btn {
+  background:transparent; border:0; padding:6px; border-radius:6px; cursor:pointer;
+  color:var(--primary-1); font-weight:800;
+}
+.history-table .id-box .copy-btn:hover { background: rgba(15,98,255,0.06); transform:translateY(-2px); }
+
+/* badge for action type */
+.history-table .action-badge {
+  display:inline-block; padding:6px 10px; border-radius:999px; font-weight:800; font-size:12px; color:#063163;
+  background: linear-gradient(180deg,#eef7ff,#e6f7ff); border:1px solid rgba(6,50,99,0.06);
+}
+
+/* small message detail */
+.history-table .action-note { color:#475569; font-size:13px; margin-top:6px; }
+
+/* actions column: icons & buttons aligned right */
+.history-table td.actions-col { flex:0 0 160px; display:flex; justify-content:flex-end; gap:8px; padding-right:22px; }
+
+/* action icon buttons */
+.history-table .icon-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:36px; height:36px; border-radius:10px; border:0; cursor:pointer;
+  background:#fff; box-shadow: 0 6px 16px rgba(6,12,28,0.04); transition: transform .18s ease, box-shadow .18s ease;
+}
+.history-table .icon-btn:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(6,12,28,0.10); }
+
+/* specific icon colors */
+.icon-btn.view { color:#0b3a66; border:1px solid rgba(6,50,99,0.06); background:linear-gradient(180deg,#f7fbff,#eef7ff); }
+.icon-btn.edit { color:#0b5a74; background:linear-gradient(180deg,#f0fbff,#e9f7ff); border:1px solid rgba(3,86,103,0.06); }
+.icon-btn.delete { color:#8b1414; background:linear-gradient(180deg,#fff0f0,#ffecec); border:1px solid rgba(139,20,20,0.06); }
+
+/* tiny tooltip (pure CSS) */
+.history-table .tooltip { position:relative; display:inline-block; }
+.history-table .tooltip .tooltiptext {
+  visibility:hidden; opacity:0; transform: translateY(-6px);
+  position:absolute; z-index:30; bottom:120%; left:50%; transform:translateX(-50%);
+  background:rgba(2,6,23,0.95); color:#fff; padding:6px 8px; border-radius:6px; font-size:12px;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.history-table .tooltip:hover .tooltiptext { visibility:visible; opacity:1; transform:translate(-50%, -10px); }
+
+/* tiny responsive tweaks */
+@media (max-width:880px) {
+  .history-table tbody tr { flex-direction: column; align-items:stretch; padding:12px; }
+  .history-table tbody td { padding:8px 10px; }
+  .history-table tbody td.actions-col { justify-content:flex-start; padding-top:8px; }
+  .history-table .id-box .id-text { max-width:120px; }
+}
+
+/* highlight rows (recent) — add class .recent to tr to show)
+   this will not be applied automatically; JS can add class 'recent' to recent rows if desired */
+.history-table tbody tr.recent { box-shadow: 0 26px 70px rgba(15,98,255,0.10); border-color: rgba(15,98,255,0.14); }
+.history-table tbody tr.recent::before { background: linear-gradient(180deg,#00aaff,#0059d4); }
+/* =========================
+   ADMIN — Ultra-Modern UI (fields + buttons)
+   Paste at the end of public/css/site.css
+   Non-destructive — keeps existing classes.
+   ========================= */
+
+/* DESIGN TOKENS (override-friendly) */
+:root{
+  --bg-admin: #f6f9ff;
+  --panel: #ffffff;
+  --muted: #64748b;
+  --text: #0b1220;
+  --primary-1: #0f62ff;
+  --primary-2: #06b6d4;
+  --accent: #7c3aed;
+  --danger: #ff6b6b;
+  --success: #10b981;
+  --glass: rgba(255,255,255,0.7);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 8px 24px rgba(9,30,66,0.06);
+  --shadow-md: 0 26px 64px rgba(9,30,66,0.09);
+  --ease: 220ms cubic-bezier(.2,.9,.2,1);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+}
+
+/* page base */
+body { background: linear-gradient(180deg,var(--bg-admin), #ffffff); color:var(--text); -webkit-font-smoothing:antialiased; }
+
+/* --------------------
+   FORMS: inputs, selects, textarea, file inputs
+   -------------------- */
+
+/* unified input appearance */
+input[type="text"], input[type="date"], input[type="number"], textarea, select, .custom-file {
+  width:100%;
+  padding:12px 14px;
+  font-size:14px;
+  border-radius:10px;
+  border:1px solid rgba(9,30,66,0.06);
+  background: linear-gradient(180deg,#fff,#fbfdff);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 18px rgba(9,30,66,0.02);
+  transition: box-shadow var(--ease), transform var(--ease), border-color var(--ease);
+  color:var(--text);
+  outline: none;
+  
+}
+
+/* textareas slightly taller */
+textarea { min-height:160px; resize:vertical; line-height:1.6; }
+
+/* focus state (accessible) */
+input:focus, textarea:focus, select:focus, .custom-file:focus {
+  box-shadow: 0 8px 28px rgba(15,98,255,0.08);
+  border-color: rgba(15,98,255,0.28);
+  transform: translateY(-2px);
+}
+
+/* placeholder style */
+::placeholder { color: #9aa6b2; }
+
+/* file input wrapper (custom) */
+.custom-file {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:10px 12px; cursor:pointer;
+  border-radius:10px; border:1px dashed rgba(9,30,66,0.06);
+  background: linear-gradient(180deg,#fbfdff,#fff);
+}
+.custom-file:hover { border-color: rgba(15,98,255,0.12); background: linear-gradient(180deg,#fff,#fbfeff); }
+.custom-file .file-label { font-weight:700; color:var(--text); font-size:14px; }
+.custom-file .file-hint { color:var(--muted); font-size:13px; }
+
+/* drag-over state (js adds .dragover) */
+.custom-file.dragover { background: linear-gradient(180deg,#ecf9ff,#f0fbff); border-color: rgba(6,150,215,0.22); transform: translateY(-2px); }
+
+/* preview thumbnails */
+.preview-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+.preview { width:120px; height:80px; object-fit:cover; border-radius:8px; border:1px solid rgba(9,30,66,0.04); box-shadow: 0 8px 22px rgba(9,30,66,0.04); }
+
+/* small helper label under fields */
+.form-note { color:var(--muted); font-size:13px; margin-top:6px; }
+
+/* --------------------
+   BUTTONS: full system
+   -------------------- */
+
+/* Core button */
+.btn {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:10px 14px; border-radius:12px; border:0; cursor:pointer;
+  font-weight:800; font-size:14px; color:#fff;
+  background: linear-gradient(90deg,var(--primary-1),var(--primary-2));
+  box-shadow: 0 14px 40px rgba(15,98,255,0.14);
+  transition: transform var(--ease), box-shadow var(--ease), opacity 120ms;
+  position:relative; overflow:hidden;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 26px 64px rgba(15,98,255,0.12); }
+.btn:active { transform: translateY(-1px) scale(.998); }
+
+/* small variant used in table actions */
+.btn.small { padding:7px 10px; font-size:13px; border-radius:10px; font-weight:800; }
+
+/* ghost / outline */
+.btn.ghost {
+  background: transparent; color:var(--text);
+  border:1px solid rgba(9,30,66,0.06); box-shadow:none;
+}
+.btn.ghost:hover { background: rgba(11,45,90,0.03); }
+
+/* secondary (soft) */
+.btn.secondary, .secondary-btn {
+  background: linear-gradient(90deg,#f1f9ff,#e7f6ff);
+  color:#0b4f78; border:1px solid rgba(6,50,99,0.06); box-shadow:none;
+}
+.btn.secondary:hover { transform: translateY(-2px); }
+
+/* danger */
+.btn.danger, .danger-btn {
+  background: linear-gradient(90deg,#ff8a8a,#ff5d5d);
+  color:#5a1313; box-shadow: 0 12px 36px rgba(255,77,77,0.12);
+}
+
+/* logout style */
+.btn-logout {
+  background: linear-gradient(180deg,#ffffff,#fbfdff); color:var(--text);
+  border:1px solid rgba(9,30,66,0.06); box-shadow: 0 6px 18px rgba(9,30,66,0.04); padding:9px 12px; border-radius:10px;
+}
+.btn-logout:hover { transform: translateY(-2px); }
+
+/* primary explicit */
+.btn-primary { background: linear-gradient(90deg,var(--primary-1),var(--primary-2)); color:#fff; }
+
+/* icon inside button (left) */
+.btn .btn-icon { display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center; opacity:0.98; }
+
+/* add subtle caret / chevron on read buttons */
+.actus-read-btn { padding:10px 14px; border-radius:999px; background: linear-gradient(135deg,var(--primary-1),var(--primary-2)); box-shadow: 0 14px 36px rgba(15,98,255,0.12); }
+
+/* --------------------
+   ADMIN TABLE (further modernized)
+   -------------------- */
+
+.admin-table { width:100%; border-collapse: separate; margin-top:16px; font-size:14px; }
+.admin-table thead th { text-transform:uppercase; font-size:12px; color:var(--muted); padding:12px 14px; font-weight:800; }
+.admin-table tbody { display:block; }
+
+/* row as elevated card */
+.admin-table tbody tr {
+  display:flex; align-items:center; gap:0;
+  background: linear-gradient(180deg,var(--panel),#ffffff);
+  border-radius:14px; margin:12px 0; padding:0; overflow:hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid rgba(9,30,66,0.04);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.admin-table tbody tr:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+
+/* cells */
+.admin-table tbody td { padding:14px 18px; flex:1 1 0; color:var(--text); border:0; }
+.admin-table tbody td.id-col { flex:0 0 220px; font-family:var(--mono); color:#354b5b; font-size:13px; }
+
+/* action cell */
+.admin-table tbody td.actions-col { flex:0 0 320px; display:flex; gap:8px; justify-content:flex-end; padding-right:22px; }
+
+/* specific styling for inline buttons created by JS (keeps compatibility) */
+.admin-actions .btn { padding:8px 12px; border-radius:10px; box-shadow:none; }
+.admin-actions .btn.small { padding:7px 10px; }
+
+/* ensure legacy classes still look great */
+.admin-actions .view { background: linear-gradient(180deg,#f8fbff,#eef7ff); color:#05386b; border:1px solid rgba(6,50,99,0.06); }
+.admin-actions .edit { background: linear-gradient(180deg,#ecf8ff,#e6f7ff); color:#0b5a74; border:1px solid rgba(3,86,103,0.06); }
+.admin-actions .del { background: linear-gradient(180deg,#fff0f0,#ffecec); color:#8b1414; border:1px solid rgba(139,20,20,0.06); }
+
+/* id compact box (for copy UX) */
+.id-box {
+  display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:8px;
+  background: linear-gradient(180deg,#fbfdff,#f7fbff); border:1px solid rgba(9,30,66,0.04); font-family:var(--mono); font-weight:700; color:#234;
+}
+.copy-btn { background:transparent; border:0; cursor:pointer; color:var(--primary-1); font-weight:800; padding:6px 8px; border-radius:8px; }
+.copy-btn:hover { background: rgba(15,98,255,0.06); transform: translateY(-2px); }
+
+/* responsive */
+@media (max-width:900px){
+  .admin-table thead { display:none; }
+  .admin-table tbody, .admin-table tbody tr, .admin-table tbody td { display:block; width:100%; }
+  .admin-table tbody tr { padding:14px; }
+  .admin-table tbody td { padding:10px 0; border-bottom:1px dashed rgba(9,30,66,0.04); }
+  .admin-table tbody td:before { content: attr(data-label); display:block; font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .admin-table tbody td.actions-col { display:flex; justify-content:flex-start; gap:8px; padding-bottom:8px; border-bottom:0; }
+}
+
+/* --------------------
+   MISC: tooltips, tiny helpers
+   -------------------- */
+
+.tooltip { position:relative; display:inline-block; }
+.tooltip .tooltip-text { position:absolute; bottom:120%; left:50%; transform:translateX(-50%) translateY(-6px); background:rgba(2,6,23,0.95); color:#fff; padding:6px 8px; border-radius:6px; font-size:12px; opacity:0; pointer-events:none; transition: all 160ms ease; white-space:nowrap; }
+.tooltip:hover .tooltip-text { opacity:1; transform:translateX(-50%) translateY(-12px); pointer-events:auto; }
+
+/* focus visible for accessibility */
+:focus-visible { outline: 3px solid rgba(15,98,255,0.12); outline-offset:2px; border-radius:8px; }
+
+/* keep ripple class for JS ripple */
+.ripple{ position:relative; overflow:hidden; }
+.js-ripple{ position:absolute; border-radius:50%; pointer-events:none; }
